@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Quicksand&display=swap" rel="stylesheet">
+  <script src='https://cdn.tailwindcss.com/3.2.0'></script>
+  <script src="./tailwind.config.js"></script>
+  <script src="./script.js"></script>
+  <link rel="icon" type="image/png" href="./img/inis-th24.png" />
+  <title>Peserta</title>
+  <style>
+    .shimmer-common::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 35%;
+      height: 100%;
+      background: linear-gradient(120deg,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.3) 50%,
+          rgba(255, 255, 255, 0) 100%);
+      transform: skewX(-20deg);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .shimmer-left::before {
+      left: -60%;
+      animation: shimmerLeftToRight 2s linear infinite;
+    }
+
+    .shimmer-right::before {
+      right: -60%;
+      animation: shimmerRightToLeft 2s linear infinite;
+    }
+
+    @keyframes shimmerLeftToRight {
+      0% {
+        left: -60%;
+      }
+
+      100% {
+        left: 120%;
+      }
+    }
+
+    @keyframes shimmerRightToLeft {
+      0% {
+        right: -60%;
+      }
+
+      100% {
+        right: 120%;
+      }
+    }
+  </style>
+
+</head>
+
+<body class="min-h-screen flex flex-col" style="background: linear-gradient(to bottom, #D2A679, #FFF0C9);">
+  <main class="flex-grow flex flex-col items-center pt-[100px]">
+    <!-- Navbar Desktop -->
+    <nav
+      class="fixed top-0 left-1/2 transform -translate-x-1/2 w-[90%] max-w-[1756px] h-[80px] bg-[#8B5A2B] rounded-[30px] flex items-center justify-between px-8 hidden lg:flex z-[9999] shadow-lg">
+      <div class="flex items-center gap-3">
+        <img src="./img/inis-th24.png" alt="Logo Inisiasi" class="w-10 h-10 object-contain" />
+        <div class="text-white text-xl font-pirata tracking-widest">INISIASI
+          FTI UAJY</div>
+      </div>
+      <div class="flex gap-10 font-quicksand">
+        <a href="/"
+          class="text-white text-lg font-bold px-4 py-2 rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Beranda</a>
+        <a href="/peserta"
+          class="text-white text-lg font-bold px-4 py-2 rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Peserta</a>
+        <a href="/media"
+          class="text-white text-lg font-bold px-4 py-2 rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Media</a>
+        <a href="/tugas"
+          class="text-white text-lg font-bold px-4 py-2 rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Tugas</a>
+      </div>
+    </nav>
+    <!-- End Navbar Desktop -->
+
+    <!-- Navbar Mobile -->
+    <div
+      class="fixed top-0 left-1/2 transform -translate-x-1/2 w-[90%] max-w-[600px] h-[70px] bg-[#8B5A2B] rounded-[20px] flex items-center justify-between px-4 lg:hidden z-[9999] shadow-lg">
+      <div class="flex items-center gap-2">
+        <img src="./img/inis-th24.png" alt="Logo Inisiasi" class="w-8 h-8 object-contain" />
+        <div class="text-white text-xl font-pirata tracking-widest">INISIASI
+          FTI UAJY</div>
+      </div>
+      <button onclick="toggleMenu()" id="menuButton" class="text-white text-xl font-bold toggle-icon mr-2">
+        ☰
+      </button>
+    </div>
+    <!-- Menu Mobile -->
+    <div id="mobileMenu"
+      class="hidden bg-[#8B5A2B] rounded-[20px] w-[90%] max-w-[600px] fixed left-1/2 transform -translate-x-1/2 mt-3 top-[70px] z-[9998] shadow-lg font-quicksand">
+      <a href="/"
+        class="block text-white text-lg font-bold px-4 py-3 text-center rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Beranda</a>
+      <a href="/peserta"
+        class="block text-white text-lg font-bold px-4 py-3 text-center rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Peserta</a>
+      <a href="/media"
+        class="block text-white text-lg font-bold px-4 py-3 text-center rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Media</a>
+      <a href="/tugas"
+        class="block text-white text-lg font-bold px-4 py-3 text-center rounded-xl hover:bg-white hover:text-[#8B5A2B] transition duration-300">Tugas</a>
+    </div>
+  </main>
+  <!-- End Navbar Mobile -->
+
+  <!-- Main Content -->
+  <section
+    class="w-full text-[#000086] relative flex flex-col justify-center items-center px-4 pt-20 pb-2 sm:pb-6 lg:pb-6 lg:max-h-[700px] overflow-x-clip overflow-y-hidden">
+    <!-- Pasir -->
+    <img src="./img/sands.png" alt="Sands" class="absolute bottom-[-20px] sm:bottom-[-20px] lg:bottom-[-100px] left-0 w-full h-auto z-0 object-cover
+           max-h-[320px] sm:max-h-[280px] lg:max-h-[300px] pointer-events-none" />
+    <!-- Pohon Kiri -->
+    <img src="./img/pohon-kiri.png" alt="Pohon Kiri"
+      class="absolute bottom-[-10px] lg:bottom-[-60px] left-0 w-[120px] sm:w-[180px] md:w-[220px] lg:w-[300px] xl:w-[360px] h-auto z-10 pointer-events-none" />
+    <!-- Pohon Kanan -->
+    <img src="./img/pohon-kanan.png" alt="Pohon Kanan"
+      class="absolute bottom-[-10px] lg:bottom-[-20px] right-0 w-[120px] sm:w-[180px] md:w-[220px] lg:w-[300px] xl:w-[360px] h-auto z-10 pointer-events-none" />
+    <!-- Konten Utama -->
+    <div class="relative z-20 flex flex-col items-center justify-center mt-0 lg:mt-16 xl:mt-24 space-y-4">
+      <!-- Coming Soon -->
+      <div
+        class="shimmer-left shimmer-common relative overflow-hidden w-[120px] sm:w-[250px] md:w-[360px] lg:w-[400px]">
+        <img src="./img/coming-soon.png" alt="Coming Soon" class="w-full h-auto block" />
+      </div>
+      <!-- Box Soon -->
+      <div
+        class="shimmer-right shimmer-common relative overflow-hidden w-[100px] sm:w-[220px] md:w-[260px] lg:w-[300px]">
+        <img src="./img/box-soon.png" alt="Box Soon" class="w-full h-auto block" />
+      </div>
+    </div>
+  </section>
+
+  <footer
+    class="bg-[#8B5A2B] text-white w-full pt-10 pb-4 font-quicksand text-[0.95rem] leading-relaxed mt-0 sm:mt-0 lg:mt-[0.5px]">
+    <div class="max-w-7xl mx-auto px-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- INISIASI -->
+      <div>
+        <h2 class="text-lg lg:text-2xl font-pirata tracking-wide mb-1 uppercase">
+          INISIASI FTI UAJY 2025
+        </h2>
+        <p class="text-gray-300 text-sm lg:text-lg font-normal">
+          FAKULTAS TEKNOLOGI INDUSTRI<br>
+          UNIVERSITAS ATMA JAYA YOGYAKARTA
+        </p>
+      </div>
+      <!-- SOSIAL MEDIA -->
+      <div>
+        <h2 class="text-lg lg:text-2xl font-pirata tracking-wide mb-1 uppercase">
+          SOSIAL MEDIA
+        </h2>
+        <ul class="text-gray-300 space-y-1 text-[0.95rem] lg:text-lg font-normal">
+          <li class="flex items-center gap-2">
+            <svg class="w-[17px] h-[17px] lg:w-5 lg:h-5" fill="#ffffff" viewBox="0 0 256 256">
+              <g transform="scale(10.66667,10.66667)">
+                <path
+                  d="M8,3c-2.761,0 -5,2.239 -5,5v8c0,2.761 2.239,5 5,5h8c2.761,0 5,-2.239 5,-5v-8c0,-2.761 -2.239,-5 -5,-5zM18,5c0.552,0 1,0.448 1,1c0,0.552 -0.448,1 -1,1c-0.552,0 -1,-0.448 -1,-1c0,-0.552 0.448,-1 1,-1zM12,7c2.761,0 5,2.239 5,5c0,2.761 -2.239,5 -5,5c-2.761,0 -5,-2.239 -5,-5c0,-2.761 2.239,-5 5,-5zM12,9c-1.65685,0 -3,1.34315 -3,3c0,1.65685 1.34315,3 3,3c1.65685,0 3,-1.34315 3,-3c0,-1.65685 -1.34315,-3 -3,-3z" />
+              </g>
+            </svg>
+            <a href="https://www.instagram.com/inisiasi_ftiuajy/" target="_blank" class="hover:text-white">
+              Instagram
+            </a>
+          </li>
+          <li class="flex items-center gap-2">
+            <svg class="w-[17px] h-[17px] lg:w-5 lg:h-5" fill="#ffffff" viewBox="0 0 256 256">
+              <g transform="scale(10.66667,10.66667)">
+                <path
+                  d="M21.582,6.186c-0.23,-0.86 -0.908,-1.538 -1.768,-1.768c-1.56,-0.418 -7.814,-0.418 -7.814,-0.418c0,0 -6.254,0 -7.814,0.418c-0.86,0.23 -1.538,0.908 -1.768,1.768c-0.418,1.56 -0.418,5.814 -0.418,5.814c0,0 0,4.254 0.418,5.814c0.23,0.86 0.908,1.538 1.768,1.768c1.56,0.418 7.814,0.418 7.814,0.418c0,0 6.254,0 7.814,-0.418c0.861,-0.23 1.538,-0.908 1.768,-1.768c0.418,-1.56 0.418,-5.814 0.418,-5.814c0,0 0,-4.254 -0.418,-5.814zM10,15.464v-6.928l6,3.464z" />
+              </g>
+            </svg>
+            <a href="https://www.youtube.com/@inisiasiftiuajy" target="_blank" class="hover:text-white">
+              YouTube
+            </a>
+          </li>
+        </ul>
+      </div>
+      <!-- MAPS -->
+      <div class="sm:col-span-2 lg:col-span-1">
+        <div class="w-full h-40 rounded overflow-hidden mb-2">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.098128168296!2d110.41612909999999!3d-7.7794195!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a59f1fb2f2b45%3A0x20986e2fe9c79cdd!2sUniversitas%20Atma%20Jaya%20Yogyakarta%20-%20Kampus%203%20Gedung%20Bonaventura%20Babarsari!5e0!3m2!1sen!2sid!4v1753247303991!5m2!1sen!2sid"
+            width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="text-gray-300 text-[0.75rem] lg:text-[1rem] font-normal">
+          Jl. Babarsari No.43, Janti, Caturtunggal, Kec. Depok,<br>
+          Kabupaten Sleman, DIY 55281
+        </p>
+      </div>
+    </div>
+    <!-- Copyright -->
+    <div
+      class="border-t border-white mt-6 pt-4 text-center text-[10px] sm:text-xs md:text-sm lg:text-base font-bold text-white">
+      ©2025 by Muldok & IT Inisiasi FTI UAJY 2023. All rights reserved.
+    </div>
+  </footer>
+  <!-- End Footer -->
+</body>
+
+</html>
